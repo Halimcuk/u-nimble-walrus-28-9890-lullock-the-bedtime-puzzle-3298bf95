@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lullock — the bedtime puzzle that dims you to sleep</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="scene" aria-label="One slowly rotating puzzle piece under a night sky"></canvas>
+  <div id="dim" aria-hidden="true"></div>
+
+  <div id="top">
+    <h1>LULLOCK</h1>
+    <p>a bedtime puzzle that dims you to sleep</p>
+  </div>
+
+  <div id="begin-panel">
+    <p>One puzzle piece, one slow turn. The room grows dimmer and the
+    hum grows quieter as you go, and the night ends with a single
+    breath. Nothing to win, nothing to lose, nowhere to hurry.</p>
+    <button id="begin" type="button">Begin the night</button>
+    <p class="soft">No score. No timer. No fail state.</p>
+  </div>
+
+  <div id="breath-panel" aria-live="polite">
+    <div id="breath-circle" aria-hidden="true"></div>
+    <div id="breath-word">Breathe in</div>
+    <div id="breath-line">slowly, through your nose</div>
+    <div id="breath-done" class="soft"></div>
+    <button id="again" type="button">Begin again, softly</button>
+  </div>
+
+  <div id="hint">One slow turn. The room dims as you go.</div>
+  <div id="sound-note" title="Sound — click to mute, or press M" role="button" aria-label="Toggle sound"><i></i><i></i><i></i></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

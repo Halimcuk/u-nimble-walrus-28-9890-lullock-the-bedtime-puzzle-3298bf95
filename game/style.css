@@ -1,0 +1,185 @@
+/* Lullock — a bedtime puzzle that dims you to sleep.
+   All art is drawn in code; there are no image or font files. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #141432;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #e8e4f5;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(180deg, #1d1d45 0%, #232350 45%, #191938 100%);
+}
+
+#scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+
+#scene.dragging { cursor: grabbing; }
+
+/* The night itself closes in as the session goes on. */
+#dim {
+  position: absolute;
+  inset: 0;
+  background: #05050f;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  text-align: center;
+  padding: 26px 16px 0;
+  pointer-events: none;
+}
+
+#top h1 {
+  margin: 0;
+  font-size: 44px;
+  font-weight: normal;
+  letter-spacing: 0.35em;
+  text-indent: 0.35em;
+  color: #f2edd9;
+  text-shadow: 0 0 26px rgba(242, 237, 217, 0.35);
+}
+
+#top p {
+  margin: 8px 0 0;
+  font-size: 16px;
+  font-style: italic;
+  color: #b9b3d6;
+}
+
+#hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 30px;
+  text-align: center;
+  font-size: 15px;
+  font-style: italic;
+  color: #a9a3c8;
+  pointer-events: none;
+}
+
+#sound-note {
+  position: absolute;
+  right: 22px;
+  bottom: 24px;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 26px;
+  opacity: 0.75;
+}
+
+#sound-note i {
+  display: block;
+  width: 4px;
+  border-radius: 2px;
+  background: #c9b8e8;
+}
+
+#sound-note i:nth-child(1) { height: 10px; }
+#sound-note i:nth-child(2) { height: 18px; }
+#sound-note i:nth-child(3) { height: 26px; }
+
+#begin-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: rgba(10, 10, 28, 0.25);
+}
+
+#begin-panel p {
+  margin: 0;
+  max-width: 460px;
+  text-align: center;
+  font-size: 18px;
+  line-height: 1.7;
+  color: #d9d3ee;
+}
+
+button {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  letter-spacing: 0.12em;
+  color: #f2edd9;
+  background: rgba(120, 108, 180, 0.35);
+  border: 1px solid rgba(242, 237, 217, 0.55);
+  border-radius: 999px;
+  padding: 14px 42px;
+  cursor: pointer;
+}
+
+button:hover { background: rgba(120, 108, 180, 0.6); }
+button:focus-visible { outline: 2px solid #f2edd9; outline-offset: 4px; }
+
+/* The closing breathing cue. */
+#breath-panel {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+
+#breath-panel.open { display: flex; }
+
+#breath-circle {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 1px solid rgba(242, 237, 217, 0.7);
+  background: radial-gradient(circle, rgba(201, 184, 232, 0.5) 0%, rgba(201, 184, 232, 0.08) 70%);
+  margin-bottom: 22px;
+}
+
+#breath-word {
+  font-size: 34px;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+  color: #f2edd9;
+}
+
+#breath-line {
+  font-size: 16px;
+  font-style: italic;
+  color: #b9b3d6;
+}
+
+#breath-panel .soft {
+  margin-top: 26px;
+  font-size: 15px;
+  color: #a9a3c8;
+}
+
+#again {
+  margin-top: 18px;
+  font-size: 16px;
+  padding: 10px 30px;
+}
